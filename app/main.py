@@ -2,7 +2,7 @@
 
 Educational code: do not use in production.
 """
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 app = FastAPI(title="COMP 490 Inventory Audit Lab")
@@ -31,11 +31,14 @@ def list_products():
 
 @app.get('/inventory/value')
 def inventory_value():
-    return {'total_value': sum(p.price for p in products.values())}  
+    return {'total_value': sum(p.quantity * p.price for p in products.values())}
 
 @app.get('/products/{product_id}')
 def get_product(product_id: int):
-    return products[product_id]
+    product = products.get(product_id)
+    if product is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return product
 
 @app.post('/products', status_code=201)
 def create_product(product: Product):
