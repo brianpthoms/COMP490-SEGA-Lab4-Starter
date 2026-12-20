@@ -33,3 +33,10 @@ Explore the API at http://127.0.0.1:8000/docs.
 6. Confirm the GitHub Actions test job succeeds.
 
 Submit the repository URL, PR URL, a concise defect table (problem, reproduction, correction, test), and local/CI test evidence through CI Learn.
+
+## Defect log
+
+| Problem | Reproduction | Correction | Regression test |
+|---|---|---|---|
+| Inventory value ignored product quantities. | `GET /inventory/value` returned the sum of unit prices (`7.0`) instead of total stock value (`70.0`) for the initial products. | Sum `quantity * price` for each product. | `tests/test_inventory_value.py` |
+| Looking up an unknown product raised an unhandled `KeyError`. | `GET /products/999` resulted in a server error. | Return HTTP 404 with a `Product not found` detail when the ID is absent. | `tests/test_missing_product_id.py` |
